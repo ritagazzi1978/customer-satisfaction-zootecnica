@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+  <html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Soddisfazione Cliente - La Zootecnica Group SpA</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #005a8e 0%, #0098b0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+}
+    .container {
+            background: #fff;
+            border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      max-width: 620px;
+      width: 100%;
+      padding: 40px 36px 32px;
+}
+    .logo-area {
+            text-align: center;
+      margin-bottom: 24px;
+}
+    .logo-area h1 {
+            color: #005a8e;
+      font-size: 1.6em;
+      font-weight: 700;
+      letter-spacing: 1px;
+}
+    .logo-area p {
+            color: #0098b0;
+      font-size: 0.97em;
+      margin-top: 4px;
+}
+    .logo-area .tagline {
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 6px;
+    }
+    hr { border: none; border-top: 2px solid #e0f0fa; margin: 20px 0; }
+    h2 {
+            color: #005a8e;
+      font-size: 1.15em;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .form-group { margin-bottom: 18px; }
+    label {
+            display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95em;
+}
+    input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+      border: 1.5px solid #b0cfe0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.97em;
+      color: #222;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f6fbff;
+      }
+    input:focus, select:focus, textarea:focus { border-color: #0098b0; background: #fff; }
+          textarea { resize: vertical; min-height: 80px; }
+    .star-group { display: flex; gap: 8px; margin-top: 4px; }
+    .star-group input[type="radio"] { display: none; }
+    .star-group label {
+            font-size: 2em;
+      color: #ccc;
+            cursor: pointer;
+      transition: color 0.15s;
+      font-weight: normal;
+      margin: 0;
+}
+    .star-group input[type="radio"]:checked ~ label,
+    .star-group label:hover,
+    .star-group label:hover ~ label { color: #f5a623; }
+    .star-group { flex-direction: row-reverse; justify-content: flex-end; }
+    .star-group input[type="radio"]:checked ~ label { color: #f5a623; }
+    .nps-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+}
+    .nps-row label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #b0cfe0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95em;
+      font-weight: 700;
+      color: #005a8e;
+      transition: all 0.15s;
+      background: #f6fbff;
+      margin: 0;
+}
+    .nps-row input[type="radio"] { display: none; }
+    .nps-row input[type="radio"]:checked + label {
+      background: #005a8e;
+      color: #fff;
+      border-color: #005a8e;
+}
+    .nps-row label:hover { background: #0098b0; color: #fff; border-color: #0098b0; }
+    .checkbox-group { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: normal;
+      cursor: pointer;
+}
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: #0098b0; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(90deg, #005a8e, #0098b0);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1.1em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+}
+    .btn-submit:hover { opacity: 0.88; }
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+}
+    .success-msg .check { font-size: 3em; }
+    .success-msg h3 { color: #005a8e; font-size: 1.3em; margin: 16px 0 8px; }
+    .success-msg p { color: #555; }
+    .footer-note {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.8em;
+      margin-top: 22px;
+}
+    @media (max-width: 500px) {
+      .container { padding: 24px 12px 20px; }
+      .nps-row label { width: 32px; height: 32px; font-size: 0.85em; }
+}
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-area">
+    <h1>&#127862; La Zootecnica Group SpA</h1>
+    <p>Sondaggio di Soddisfazione Cliente</p>
+    <span class="tagline">Farmaci veterinari &amp; Attrezzature zootecniche &mdash; dal 1990</span>
+  </div>
+  <hr/>
+
+  <div id="survey-form">
+    <h2>La tua opinione conta!</h2>
+
+    <div class="form-group">
+      <label for="nome">Nome e Cognome *</label>
+      <input type="text" id="nome" placeholder="Es. Mario Rossi" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email (opzionale)</label>
+      <input type="email" id="email" placeholder="Es. mario.rossi@azienda.it" />
+    </div>
+
+    <div class="form-group">
+      <label for="categoria">Categoria cliente *</label>
+      <select id="categoria" required>
+        <option value="">-- Seleziona --</option>
+        <option value="veterinario">Veterinario / Studio veterinario</option>
+        <option value="allevamento">Allevamento zootecnico</option>
+        <option value="negozio">Negozio animali / Pet shop</option>
+        <option value="struttura">Struttura veterinaria / Clinica</option>
+        <option value="privato">Privato</option>
+        <option value="altro">Altro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Valutazione generale del servizio *</label>
+      <div class="star-group" id="stelle">
+        <input type="radio" name="stelle" id="s5" value="5"/>
+        <label for="s5" title="Ottimo">&#9733;</label>
+        <input type="radio" name="stelle" id="s4" value="4"/>
+        <label for="s4" title="Buono">&#9733;</label>
+        <input type="radio" name="stelle" id="s3" value="3"/>
+        <label for="s3" title="Discreto">&#9733;</label>
+        <input type="radio" name="stelle" id="s2" value="2"/>
+        <label for="s2" title="Sufficiente">&#9733;</label>
+        <input type="radio" name="stelle" id="s1" value="1"/>
+        <label for="s1" title="Scarso">&#9733;</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Quanto sei soddisfatto/a di questi aspetti? (da 1=scarso a 5=ottimo)</label>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:0.93em;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:4px 6px;color:#005a8e;"></th>
+            <th style="color:#005a8e;padding:4px 2px;" title="Scarso">1</th>
+            <th style="color:#005a8e;padding:4px 2px;">2</th>
+            <th style="color:#005a8e;padding:4px 2px;">3</th>
+            <th style="color:#005a8e;padding:4px 2px;">4</th>
+            <th style="color:#005a8e;padding:4px 2px;" title="Ottimo">5</th>
+          </tr>
+        </thead>
+        <tbody id="aspetti-body">
+          <tr>
+            <td style="padding:6px 6px;color:#444;">Qualit&agrave; dei prodotti</td>
+            <td style="text-align:center;"><input type="radio" name="q_prod" value="1"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prod" value="2"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prod" value="3"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prod" value="4"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prod" value="5"/></td>
+          </tr>
+          <tr style="background:#f6fbff;">
+            <td style="padding:6px 6px;color:#444;">Tempi di consegna</td>
+            <td style="text-align:center;"><input type="radio" name="q_cons" value="1"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_cons" value="2"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_cons" value="3"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_cons" value="4"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_cons" value="5"/></td>
+          </tr>
+          <tr>
+            <td style="padding:6px 6px;color:#444;">Assistenza e supporto tecnico</td>
+            <td style="text-align:center;"><input type="radio" name="q_ass" value="1"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_ass" value="2"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_ass" value="3"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_ass" value="4"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_ass" value="5"/></td>
+          </tr>
+          <tr style="background:#f6fbff;">
+            <td style="padding:6px 6px;color:#444;">Competenza del personale</td>
+            <td style="text-align:center;"><input type="radio" name="q_pers" value="1"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_pers" value="2"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_pers" value="3"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_pers" value="4"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_pers" value="5"/></td>
+          </tr>
+          <tr>
+            <td style="padding:6px 6px;color:#444;">Rapporto qualit&agrave;/prezzo</td>
+            <td style="text-align:center;"><input type="radio" name="q_prez" value="1"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prez" value="2"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prez" value="3"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prez" value="4"/></td>
+            <td style="text-align:center;"><input type="radio" name="q_prez" value="5"/></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="form-group">
+      <label>Consiglieresti La Zootecnica Group ad un collega/amico? (NPS 0-10)</label>
+      <div class="nps-row" id="nps">
+        <input type="radio" name="nps" id="nps0" value="0"><label for="nps0">0</label>
+        <input type="radio" name="nps" id="nps1" value="1"><label for="nps1">1</label>
+        <input type="radio" name="nps" id="nps2" value="2"><label for="nps2">2</label>
+        <input type="radio" name="nps" id="nps3" value="3"><label for="nps3">3</label>
+        <input type="radio" name="nps" id="nps4" value="4"><label for="nps4">4</label>
+        <input type="radio" name="nps" id="nps5" value="5"><label for="nps5">5</label>
+        <input type="radio" name="nps" id="nps6" value="6"><label for="nps6">6</label>
+        <input type="radio" name="nps" id="nps7" value="7"><label for="nps7">7</label>
+        <input type="radio" name="nps" id="nps8" value="8"><label for="nps8">8</label>
+        <input type="radio" name="nps" id="nps9" value="9"><label for="nps9">9</label>
+        <input type="radio" name="nps" id="nps10" value="10"><label for="nps10">10</label>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.78em;color:#888;margin-top:4px;">
+        <span>Per niente probabile</span><span>Estremamente probabile</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Canali di contatto utilizzati</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="canale" value="telefono"/> Telefono</label>
+        <label><input type="checkbox" name="canale" value="email"/> Email</label>
+        <label><input type="checkbox" name="canale" value="agente"/> Agente di zona</label>
+        <label><input type="checkbox" name="canale" value="portale"/> Portale ordini online</label>
+        <label><input type="checkbox" name="canale" value="negozio"/> Negozio fisico</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="commenti">Commenti, suggerimenti o segnalazioni</label>
+      <textarea id="commenti" placeholder="Scrivi qui la tua esperienza, suggerimenti o eventuali problemi riscontrati..."></textarea>
+    </div>
+
+    <button class="btn-submit" onclick="inviaForm()">&#9989; Invia la mia valutazione</button>
+  </div>
+
+  <div class="success-msg" id="success-msg">
+    <div class="check">&#127881;</div>
+    <h3>Grazie mille per il tuo feedback!</h3>
+    <p>La tua opinione &egrave; preziosa per noi.<br/>Il team di <strong>La Zootecnica Group SpA</strong> lavorar&agrave; per migliorare continuamente i nostri servizi.</p>
+    <p style="margin-top:14px;color:#0098b0;font-weight:600;">&#128222; 0383 48957 &nbsp;|&nbsp; &#127760; lazootecnica.com</p>
+  </div>
+
+  <div class="footer-note">
+    &copy; 2026 La Zootecnica Group SpA &mdash; Via Fiume Lambro, 3 &mdash; Voghera (PV)<br/>
+    Tutti i dati sono trattati nel rispetto del GDPR.
+  </div>
+</div>
+
+<script>
+function inviaForm() {
+  var nome = document.getElementById('nome').value.trim();
+  var categoria = document.getElementById('categoria').value;
+  var stelle = document.querySelector('input[name="stelle"]:checked');
+  if (!nome) { alert('Per favore inserisci il tuo nome.'); return; }
+  if (!categoria) { alert('Per favore seleziona la categoria cliente.'); return; }
+  if (!stelle) { alert('Per favore esprimi una valutazione a stelle.'); return; }
+
+  var dati = {
+    nome: nome,
+    email: document.getElementById('email').value.trim(),
+    categoria: categoria,
+    stelle: stelle.value,
+    q_prod: (document.querySelector('input[name="q_prod"]:checked') || {}).value || '-',
+    q_cons: (document.querySelector('input[name="q_cons"]:checked') || {}).value || '-',
+    q_ass: (document.querySelector('input[name="q_ass"]:checked') || {}).value || '-',
+    q_pers: (document.querySelector('input[name="q_pers"]:checked') || {}).value || '-',
+    q_prez: (document.querySelector('input[name="q_prez"]:checked') || {}).value || '-',
+    nps: (document.querySelector('input[name="nps"]:checked') || {}).value || '-',
+    canali: Array.from(document.querySelectorAll('input[name="canale"]:checked')).map(function(c){return c.value;}).join(', '),
+    commenti: document.getElementById('commenti').value.trim(),
+    data: new Date().toLocaleString('it-IT')
+};
+
+  // Salva localmente come JSON (localStorage)
+  var storico = JSON.parse(localStorage.getItem('zootecnica_feedback') || '[]');
+  storico.push(dati);
+  localStorage.setItem('zootecnica_feedback', JSON.stringify(storico));
+
+  console.log('Feedback Zootecnica inviato:', dati);
+
+  document.getElementById('survey-form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
+</body>
+</html>
